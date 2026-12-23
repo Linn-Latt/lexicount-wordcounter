@@ -3,8 +3,8 @@ import re
 from collections import Counter
 from flask import Flask, jsonify, request
 
+app = Flask(__name__)
 WORD_RE = re.compile(r"[a-z0-9]+(?:['’-][a-z0-9]+)*")
-
 STOP_WORDS = set("""
 a about above after again against all am an and any are as at be because been before
 being below between both but by can could did do does doing down during each few for
@@ -19,3 +19,15 @@ yourself yourselves
 def extract_words(text: str) -> list[str]:
     return WORD_RE.findall(text.lower())
 
+@app.route('/analyze', methods=['POST'])
+def analyze():
+    data = request.get_json() 
+    text = data.get('text', '')
+    words = extract_words(text)
+    total_words = len(words)  
+    return jsonify({
+        'words': total_words
+    })
+
+if __name__ == '__main__':
+    app.run(debug=True)

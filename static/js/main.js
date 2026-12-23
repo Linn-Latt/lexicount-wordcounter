@@ -1,10 +1,36 @@
 (function () {
+    const themeToggle       = document.getElementById('theme-toggle');
+    const textInput         = document.getElementById('text-input');
+    const statWords         = document.getElementById('stat-words');
+    const statUniqueSub     = document.getElementById('stat-unique-sub');
+    const statChars         = document.getElementById('stat-chars');
+    const statCharsNoSpace  = document.getElementById('stat-chars-no-space');
+    const charNoSpaceInline = document.getElementById('char-no-space-inline');
+    const statLines         = document.getElementById('stat-lines');
+    const statVowels        = document.getElementById('stat-vowels');
+    const statSentences     = document.getElementById('stat-sentences');
+    const statSpaces        = document.getElementById('stat-spaces');
+    const readingTimeEl     = document.getElementById('reading-time');
+    const liveStatus        = document.getElementById('live-status');
+    const liveStatusText    = document.getElementById('live-status-text');
+    const frequentWordsList = document.getElementById('frequent-words-list');
+    const uniqueContainer   = document.getElementById('unique-words-container');
+    const uniqueCountBadge  = document.getElementById('unique-count-badge');
+    const toggleStopwords   = document.getElementById('toggle-stopwords');
+    const btnSortUnique     = document.getElementById('btn-sort-unique');
+    const uniqueSearch      = document.getElementById('unique-search');
+    const sortLabel         = document.getElementById('sort-label');
+    const btnSample         = document.getElementById('btn-sample');
+    const btnCopy           = document.getElementById('btn-copy');
+    const btnClear          = document.getElementById('btn-clear');
+
+    let cachedUniqueWords = [];
+    let sortMode = 'appearance';
+
     // Toast Notification
     // const toastEl = document.getElementById('toast');
     // const toastMessage = document.getElementById('toast-message');
     // let toastTimer = null;
-
-    const themeToggle = document.getElementById('theme-toggle');
 
     // Toast Notification
     // function showToast(message) {
@@ -29,7 +55,6 @@
             document.documentElement.classList.remove('dark');
         }
     }
-
     function handleThemeToggle() {
         const isDark = document.documentElement.classList.toggle('dark');
         try {
